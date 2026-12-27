@@ -90,7 +90,7 @@ ggplot(df, aes(x = GDP_PPP_PER_CAPITA, y = Overall_AI)) +
 
 ```{r}
 asia <- c("Armenia","Azerbaijan","Bahrain","Bangladesh","China","Hong Kong","India","Indonesia","Iran","Iraq","Israel","Japan","Jordan","Malaysia","Oman","Pakistan","Philippines","Qatar","Saudi Arabia","Singapore","South Korea","Sri Lanka","Thailand","Turkey","United Arab Emirates","Vietnam")
-africa <- c("Algeria","Benin","Egypt","Ethiopia","Ghana","Kenya","Mauritius","Morocco","Nigiria","Rwanda","South Africa","Tunisia")
+africa <- c("Algeria","Benin","Egypt","Ethiopia","Ghana","Kenya","Mauritius","Morocco","Nigeria","Rwanda","South Africa","Tunisia")
 north_america <- c("Canada","Mexico","United States")
 south_america <- c("Argentina","Brazil","Chile","Colombia","Peru","Uruguay")
 oceania <- c("Australia","New Zealand")

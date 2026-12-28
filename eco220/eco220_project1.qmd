@@ -46,12 +46,17 @@ print(df %>% select(Country, GDP_PPP, GDP_PPP_PER_CAPITA, Overall_AI))
 ## Correlations with Overall_AI
 
 ```{r}
+library(knitr)
+
 cor_vars <- c("GDP_PPP_PER_CAPITA", "GNI_CAP", "GDP_PPP", "GDPG",
               "UNEMP", "INF", "CA", "GDEBT", "HDI", "LIFE")
 
-for (v in cor_vars) {
-  cat("Overall_AI vs", v, ": r =", cor(df$Overall_AI, df[[v]], use = "complete.obs"), "\n")
-}
+cor_results <- data.frame(
+  Variable = cor_vars,
+  Correlation = sapply(cor_vars, function(v) cor(df$Overall_AI, df[[v]], use = "complete.obs"))
+)
+
+kable(cor_results, digits = 4, caption = "Pearson Correlations with Overall AI Score")
 ```
 
 ## Figure 1 — Bar chart of mean AI scores
@@ -90,7 +95,7 @@ ggplot(df, aes(x = GDP_PPP_PER_CAPITA, y = Overall_AI)) +
 
 ```{r}
 asia <- c("Armenia","Azerbaijan","Bahrain","Bangladesh","China","Hong Kong","India","Indonesia","Iran","Iraq","Israel","Japan","Jordan","Malaysia","Oman","Pakistan","Philippines","Qatar","Saudi Arabia","Singapore","South Korea","Sri Lanka","Thailand","Turkey","United Arab Emirates","Vietnam")
-africa <- c("Algeria","Benin","Egypt","Ethiopia","Ghana","Kenya","Mauritius","Morocco","Nigiria","Rwanda","South Africa","Tunisia")
+africa <- c("Algeria","Benin","Egypt","Ethiopia","Ghana","Kenya","Mauritius","Morocco","Nigeria","Nigiria","Rwanda","South Africa","Tunisia")
 north_america <- c("Canada","Mexico","United States")
 south_america <- c("Argentina","Brazil","Chile","Colombia","Peru","Uruguay")
 oceania <- c("Australia","New Zealand")
